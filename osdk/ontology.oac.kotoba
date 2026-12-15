@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-ssd
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.ssdpublicprocurementcompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-ssd")
+  (:iri-base "https://itonami.cloud/ns/ssd-public-procurement-compliance#")
+
+  (class :ssd-public-procurement-compliance/ProcurementAuthority
+    (:extends [:kotoba/Resource])
+    (:implements [:ssd-public-procurement-compliance/DomainGovernedArtifact])
+    (:primary-key :ssd-public-procurement-compliance/entityId)
+    (:required [:ssd-public-procurement-compliance/entityId :ssd-public-procurement-compliance/iso3166Code :ssd-public-procurement-compliance/establishmentDate :ssd-public-procurement-compliance/activeStatus :ssd-public-procurement-compliance/jurisdictionScope])
+    (:invariant "The South Sudan Public Procurement and Disposal of Assets Authority must be the sole governing body for all procurement phases; no other ent")
+    (:meaning "governor"))
+
+  (class :ssd-public-procurement-compliance/MarketEntryActor
+    (:extends [:kotoba/Resource])
+    (:implements [:ssd-public-procurement-compliance/DomainGovernedArtifact])
+    (:primary-key :ssd-public-procurement-compliance/entityId)
+    (:required [:ssd-public-procurement-compliance/entityId :ssd-public-procurement-compliance/actorName :ssd-public-procurement-compliance/registrationDate :ssd-public-procurement-compliance/complianceStatus :ssd-public-procurement-compliance/lastAuditDate])
+    (:invariant "A market-entry actor cannot participate in any procurement phase without a valid, non-expired Ministry of Finance TIN registration record.")
+    (:meaning "gate"))
+
+  (class :ssd-public-procurement-compliance/TaxIdentificationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:ssd-public-procurement-compliance/DomainGovernedArtifact])
+    (:primary-key :ssd-public-procurement-compliance/entityId)
+    (:required [:ssd-public-procurement-compliance/entityId :ssd-public-procurement-compliance/tinNumber :ssd-public-procurement-compliance/issuanceDate :ssd-public-procurement-compliance/validityPeriod :ssd-public-procurement-compliance/expiredFlag])
+    (:invariant "An external beneficiary record must have completed local registration before its associated procurement phase can proceed to award.")
+    (:meaning "gate"))
+
+  (class :ssd-public-procurement-compliance/ProcurementPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:ssd-public-procurement-compliance/DomainGovernedArtifact])
+    (:primary-key :ssd-public-procurement-compliance/entityId)
+    (:required [:ssd-public-procurement-compliance/entityId :ssd-public-procurement-compliance/phaseCode :ssd-public-procurement-compliance/phaseDescription :ssd-public-procurement-compliance/sequenceOrder :ssd-public-procurement-compliance/mandatoryFlag])
+    (:invariant "Every procurement phase must be governed by at least one active statute provision; phases without governing provisions are invalid.")
+    (:meaning "invariant"))
+
+  (class :ssd-public-procurement-compliance/ExternalBeneficiaryRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:ssd-public-procurement-compliance/DomainGovernedArtifact])
+    (:primary-key :ssd-public-procurement-compliance/entityId)
+    (:required [:ssd-public-procurement-compliance/entityId :ssd-public-procurement-compliance/beneficiaryName :ssd-public-procurement-compliance/originCountryCode :ssd-public-procurement-compliance/localRegistrationRequired :ssd-public-procurement-compliance/registrationDeadline])
+    (:invariant "Procurement phases must be initiated in ascending sequence order; a phase cannot begin until all prior mandatory phases are complete.")
+    (:meaning "invariant"))
+
+  (class :ssd-public-procurement-compliance/StatuteProvision
+    (:extends [:kotoba/Resource])
+    (:implements [:ssd-public-procurement-compliance/DomainGovernedArtifact])
+    (:primary-key :ssd-public-procurement-compliance/entityId)
+    (:required [:ssd-public-procurement-compliance/entityId :ssd-public-procurement-compliance/provisionNumber :ssd-public-procurement-compliance/provisionText :ssd-public-procurement-compliance/amendmentCount :ssd-public-procurement-compliance/effectiveDate])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A specific provision within the Public Procurement and Disposal of Assets Act, 2018, or related statute, used as a governance reference."))
+
+  (relation :ssd-public-procurement-compliance/authorityOverseesActor
+    (:from :ssd-public-procurement-compliance/ProcurementAuthority)
+    (:to :ssd-public-procurement-compliance/MarketEntryActor)
+    (:foreign-key :ssd-public-procurement-compliance/entityId))
+
+  (relation :ssd-public-procurement-compliance/actorHoldsTinRecord
+    (:from :ssd-public-procurement-compliance/MarketEntryActor)
+    (:to :ssd-public-procurement-compliance/TaxIdentificationRecord)
+    (:foreign-key :ssd-public-procurement-compliance/entityId))
+
+  (relation :ssd-public-procurement-compliance/actorParticipatesInPhase
+    (:from :ssd-public-procurement-compliance/MarketEntryActor)
+    (:to :ssd-public-procurement-compliance/ProcurementPhase)
+    (:foreign-key :ssd-public-procurement-compliance/entityId))
+
+  (relation :ssd-public-procurement-compliance/phaseInvolvesBeneficiary
+    (:from :ssd-public-procurement-compliance/ProcurementPhase)
+    (:to :ssd-public-procurement-compliance/ExternalBeneficiaryRecord)
+    (:foreign-key :ssd-public-procurement-compliance/entityId))
+
+  (relation :ssd-public-procurement-compliance/provisionGovernsPhase
+    (:from :ssd-public-procurement-compliance/StatuteProvision)
+    (:to :ssd-public-procurement-compliance/ProcurementPhase)
+    (:foreign-key :ssd-public-procurement-compliance/entityId))
+
+  (action :ssd-public-procurement-compliance/register-market-entry-actor
+    (:target :ssd-public-procurement-compliance/MarketEntryActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new market-entry compliance actor in the South Sudan procurement system, initiating TIN verification and local-registration gate checks."))
+
+  (action :ssd-public-procurement-compliance/validate-tin-registration
+    (:target :ssd-public-procurement-compliance/TaxIdentificationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Validates the Ministry of Finance TIN registration against current records and flags expired or invalid registrations."))
+
+  (action :ssd-public-procurement-compliance/initiate-procurement-phase
+    (:target :ssd-public-procurement-compliance/ProcurementPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a new procurement phase for a registered actor, enforcing statutory sequencing and mandatory phase requirements."))
+
+  (action :ssd-public-procurement-compliance/enforce-local-registration-gate
+    (:target :ssd-public-procurement-compliance/ExternalBeneficiaryRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Checks whether an external beneficiary has completed required local registration and blocks procurement participation if the gate is unmet."))
+
+  (action :ssd-public-procurement-compliance/audit-compliance-status
+    (:target :ssd-public-procurement-compliance/MarketEntryActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Performs a compliance audit of a market-entry actor against applicable statute provisions and updates the audit timestamp."))
+
+)
