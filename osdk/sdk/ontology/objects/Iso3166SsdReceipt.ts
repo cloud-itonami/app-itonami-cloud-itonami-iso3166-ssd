@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcurementPhase } from './ProcurementPhase.js';
+import type { Iso3166SsdSchemeEntry } from './Iso3166SsdSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,31 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ExternalBeneficiaryRecord {
+export namespace Iso3166SsdReceipt {
   export type PropertyKeys =
-    | 'beneficiaryName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'localRegistrationRequired'
-    | 'originCountryCode'
-    | 'registrationDeadline'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly involvingPhase: $SingleLinkAccessor<ProcurementPhase>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166SsdSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BeneficiaryName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly beneficiaryName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,12 +58,6 @@ export namespace ExternalBeneficiaryRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,21 +70,39 @@ export namespace ExternalBeneficiaryRecord {
     /**
      *   property status: active
      *
-     *   display name: 'LocalRegistrationRequired'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly localRegistrationRequired: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OriginCountryCode'
+     *   display name: 'ReceiptId'
      */
-    readonly originCountryCode: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDeadline'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registrationDeadline: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,38 +115,44 @@ export namespace ExternalBeneficiaryRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ExternalBeneficiaryRecord, ExternalBeneficiaryRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166SsdReceipt, Iso3166SsdReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ExternalBeneficiaryRecord.Props = keyof ExternalBeneficiaryRecord.Props,
-  > = $Osdk.Instance<ExternalBeneficiaryRecord, OPTIONS, K>;
+    K extends keyof Iso3166SsdReceipt.Props = keyof Iso3166SsdReceipt.Props,
+  > = $Osdk.Instance<Iso3166SsdReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ExternalBeneficiaryRecord.Props = keyof ExternalBeneficiaryRecord.Props,
+    K extends keyof Iso3166SsdReceipt.Props = keyof Iso3166SsdReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ExternalBeneficiaryRecord extends $ObjectTypeDefinition {
+export interface Iso3166SsdReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ExternalBeneficiaryRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166SsdReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ExternalBeneficiaryRecord.ObjectSet;
-    props: ExternalBeneficiaryRecord.Props;
-    linksType: ExternalBeneficiaryRecord.Links;
-    strictProps: ExternalBeneficiaryRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ExternalBeneficiaryRecord';
-    description: 'Record of an external beneficiary involved in procurement, subject to local-registration gate requirements under the Act.';
-    displayName: 'External Beneficiary Record';
+    objectSet: Iso3166SsdReceipt.ObjectSet;
+    props: Iso3166SsdReceipt.Props;
+    linksType: Iso3166SsdReceipt.Links;
+    strictProps: Iso3166SsdReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166SsdReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-SSD.';
+    displayName: 'ISO3166-SSD Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,24 +160,24 @@ export interface ExternalBeneficiaryRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      involvingPhase: $ObjectMetadata.Link<ProcurementPhase, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166SsdSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BeneficiaryName'
+       *   display name: 'CanonicalTargetId'
        */
-      beneficiaryName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,12 +193,6 @@ export interface ExternalBeneficiaryRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -190,21 +205,39 @@ export interface ExternalBeneficiaryRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LocalRegistrationRequired'
+       *   display name: 'OntologyVerificationState'
        */
-      localRegistrationRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OriginCountryCode'
+       *   display name: 'ReceiptId'
        */
-      originCountryCode: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDeadline'
+       *   display name: 'RepositoryAnchorId'
        */
-      registrationDeadline: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,22 +250,28 @@ export interface ExternalBeneficiaryRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ExternalBeneficiaryRecord';
+    rid: 'ri.Iso3166SsdReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ExternalBeneficiaryRecord = {
+export const Iso3166SsdReceipt = {
   type: 'object',
-  apiName: 'ExternalBeneficiaryRecord',
+  apiName: 'Iso3166SsdReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ExternalBeneficiaryRecord',
+    rid: 'ri.Iso3166SsdReceipt',
   },
-} satisfies ExternalBeneficiaryRecord & { internalDoNotUseMetadata: { rid: string } } as ExternalBeneficiaryRecord;
+} satisfies Iso3166SsdReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166SsdReceipt;
