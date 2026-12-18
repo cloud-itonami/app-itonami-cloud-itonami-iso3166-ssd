@@ -1,5 +1,3 @@
-export { auditComplianceStatus } from './actions/auditComplianceStatus.js';
-export { enforceLocalRegistrationGate } from './actions/enforceLocalRegistrationGate.js';
-export { initiateProcurementPhase } from './actions/initiateProcurementPhase.js';
-export { registerMarketEntryActor } from './actions/registerMarketEntryActor.js';
-export { validateTinRegistration } from './actions/validateTinRegistration.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

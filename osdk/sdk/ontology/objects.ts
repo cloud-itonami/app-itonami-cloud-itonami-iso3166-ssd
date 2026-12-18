@@ -1,6 +1,6 @@
-export { ExternalBeneficiaryRecord } from './objects/ExternalBeneficiaryRecord.js';
-export { MarketEntryActor } from './objects/MarketEntryActor.js';
-export { ProcurementAuthority } from './objects/ProcurementAuthority.js';
-export { ProcurementPhase } from './objects/ProcurementPhase.js';
-export { StatuteProvision } from './objects/StatuteProvision.js';
-export { TaxIdentificationRecord } from './objects/TaxIdentificationRecord.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Iso3166SsdConceptNode } from './objects/Iso3166SsdConceptNode.js';
+export { Iso3166SsdCrosswalkEdge } from './objects/Iso3166SsdCrosswalkEdge.js';
+export { Iso3166SsdReceipt } from './objects/Iso3166SsdReceipt.js';
+export { Iso3166SsdSchemeEntry } from './objects/Iso3166SsdSchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
